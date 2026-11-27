@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Interactive ERP prototypes by Ali Sherif, using synthetic business data.">
+  <meta name="color-scheme" content="light">
+  <title>ERP Workbench | Ali Sherif</title>
+  <link rel="icon" href="assets/favicon.png" type="image/png">
+  <link rel="stylesheet" href="demo.css">
+  <script src="demo.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to demo</a>
+  <header class="app-header">
+    <a href="index.html#projects" class="back-link"><span aria-hidden="true">‹</span> Portfolio</a>
+    <a href="demo.html" class="workbench-brand" aria-label="ERP Workbench home">
+      <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      <span>ERP<span class="brand-accent">/</span>Workbench</span>
+    </a>
+    <span class="sandbox-label"><span></span>Synthetic data</span>
+  </header>
+  <div class="app-shell">
+    <aside class="rail">
+      <nav aria-label="ERP prototypes">
+        <p class="rail-label">Demo workspace</p>
+        <a href="demo.html?project=bills" class="rail-link" data-mode="bills"><span class="rail-icon" aria-hidden="true">▤</span><span>Bill matching</span></a>
+        <a href="demo.html?project=inventory" class="rail-link" data-mode="inventory"><span class="rail-icon" aria-hidden="true">▥</span><span>Inventory planning</span></a>
+        <a href="demo.html?project=sync" class="rail-link" data-mode="sync"><span class="rail-icon" aria-hidden="true">⇄</span><span>CRM handoff</span></a>
+      </nav>
+      <div class="rail-note"><span class="rail-note-label">Local sandbox</span><p>Product names from Jamila Scarves. Transactions and quantities are simulated.</p></div>
+    </aside>
+    <main id="main-content" class="app-main" tabindex="-1">
+      <noscript><p>Enable JavaScript to run the ERP workbench.</p></noscript>
+      <div id="demo"></div>
+      <p id="announcement" class="visually-hidden" role="status"></p>
+    </main>
+  </div>
+</body>
+</html>

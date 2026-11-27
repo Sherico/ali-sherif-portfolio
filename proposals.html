@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Ali Sherif’s proposed Odoo AI pilots for accounts payable, inventory, operations and CRM handoffs.">
+  <meta name="theme-color" content="#080914">
+  <title>Odoo AI Proposals | Ali Sherif</title>
+  <link rel="icon" href="assets/favicon.png" type="image/png">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="proposals.css">
+</head>
+<body class="proposal-page">
+  <a class="proposal-skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="index.html" aria-label="Ali Sherif home"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M3 18 10 6h3l-7 12M11 18l7-12h3l-7 12M8 14h4m4 0h4" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Ali Sherif</a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="index.html#projects">Work</a>
+        <a href="proposals.html" aria-current="page">Proposals</a>
+        <a href="index.html#about">About</a>
+      </nav>
+      <a class="header-contact" href="index.html#contact">Get in touch</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="proposal-hero" aria-labelledby="proposal-title">
+      <div class="shell proposal-hero-inner">
+        <div class="proposal-intro">
+          <p class="proposal-kicker">AI PROPOSALS / ODOO</p>
+          <h1 id="proposal-title">AI for the work <em>inside Odoo.</em></h1>
+          <p class="proposal-lede">Start with vendor bill review. Then apply the same approach to replenishment, CRM handoffs, and operations questions. Agents handle routine preparation while the teams responsible for each process approve decisions.</p>
+          <div class="proposal-hero-actions">
+            <a class="proposal-button proposal-button-solid" href="#use-cases">Explore the pilots</a>
+            <a class="proposal-button proposal-button-quiet" href="#roadmap">View the rollout</a>
+          </div>
+        </div>
+
+        <div class="proposal-flow" aria-label="Proposed vendor bill approval flow">
+          <div class="proposal-flow-head"><span>VENDOR BILL REVIEW</span><span class="flow-tag">Proposed flow</span></div>
+          <ol class="proposal-flow-steps">
+            <li>
+              <span class="flow-symbol" aria-hidden="true">IN</span>
+              <div><strong>Read the incoming invoice</strong><small>Extract the fields and find related Odoo records.</small></div>
+              <span class="flow-role">Agent</span>
+            </li>
+            <li>
+              <span class="flow-symbol" aria-hidden="true">Δ</span>
+              <div><strong>Check the bill, PO and receipt</strong><small>Apply tolerances and flag missing evidence.</small></div>
+              <span class="flow-role">Rules</span>
+            </li>
+            <li class="flow-approval">
+              <span class="flow-symbol" aria-hidden="true">OK</span>
+              <div><strong>Review and approve</strong><small>Finance reviews the evidence and owns posting.</small></div>
+              <span class="flow-role">Finance</span>
+            </li>
+          </ol>
+          <p class="flow-foot">Record IDs · policy version · reviewer decision</p>
+        </div>
+      </div>
+    </section>
+
+    <nav class="proposal-subnav" aria-label="On this page">
+      <div class="shell proposal-subnav-inner">
+        <a href="#use-cases">Use cases</a>
+        <a href="#agent-controls">Agent controls</a>
+        <a href="#roadmap">90-day rollout</a>
+      </div>
+    </nav>
+
+    <section class="proposal-section shell" id="use-cases" aria-labelledby="case-title">
+      <div class="proposal-section-intro">
+        <p class="proposal-kicker">PILOT BACKLOG</p>
+        <h2 id="case-title">Where I’d start</h2>
+        <p>Pick one process with clear inputs, a named reviewer, and a measurable manual baseline. My first choice is a small batch of purchase-order-backed vendor bills.</p>
+      </div>
+
+      <div class="proposal-cases">
+        <details class="proposal-case" name="use-case" open>
+          <summary>
+            <span class="case-code" aria-hidden="true">AP</span>
+            <span class="case-title"><strong>Vendor bill review</strong><small>Accounting · Purchase · Inventory</small></span>
+            <span class="case-label">First pilot</span><span class="case-toggle" aria-hidden="true"></span>
+          </summary>
+          <div class="case-content">
+            <div><h3>What the agent prepares</h3><p>Extract invoice fields, retrieve the purchase order and receipt lines, and show the evidence side by side. Apply amount and quantity tolerances, detect probable duplicates, and route discrepancies to accounts payable.</p></div>
+            <div><h3>What stays with Finance</h3><p>A reviewer resolves missing receipts, tax differences and vendor changes. Finance keeps final authority over posting and payment. Reuse Odoo’s bill digitization and matching where the installed setup supports them.</p></div>
+            <div><h3>What I’d measure</h3><p>Median review time per bill, sampled line-field accuracy, and the share of known exceptions correctly escalated. Compare with a manually reviewed sample.</p></div>
+            <div class="case-links"><a href="demo.html?project=bills">Try the bill review demo</a><a href="https://www.odoo.com/documentation/19.0/applications/finance/accounting/vendor_bills.html">Odoo vendor bill documentation</a></div>
+          </div>
+        </details>
+
+        <details class="proposal-case" name="use-case">
+          <summary>
+            <span class="case-code" aria-hidden="true">INV</span>
+            <span class="case-title"><strong>Replenishment recommendations</strong><small>Inventory · Purchase</small></span>
+            <span class="case-label">Planning</span><span class="case-toggle" aria-hidden="true"></span>
+          </summary>
+          <div class="case-content">
+            <div><h3>What the agent prepares</h3><p>Rank likely stockouts for one warehouse using sales history, open receipts, lead times and stock levels. Show quantity, date and estimated uncertainty. Compare each suggestion against existing Odoo min/max rules.</p></div>
+            <div><h3>What stays with Purchasing</h3><p>Buyers review order multiples, supplier constraints and unusual demand before issuing an RFQ. Route sparse-history items to the existing replenishment process while validating the forecast.</p></div>
+            <div><h3>What I’d measure</h3><p>Backtest forecast error and bias using only data available at each historical decision date. During the pilot, also track planner overrides, stockout days and excess stock.</p></div>
+            <div class="case-links"><a href="demo.html?project=inventory">Try the inventory demo</a><a href="https://www.odoo.com/documentation/19.0/applications/inventory_and_mrp/inventory/warehouses_storage/replenishment/reordering_rules.html">Odoo reordering rules</a></div>
+          </div>
+        </details>
+
+        <details class="proposal-case" name="use-case">
+          <summary>
+            <span class="case-code" aria-hidden="true">OPS</span>
+            <span class="case-title"><strong>Read-only operations copilot</strong><small>Sales · Inventory · Accounting</small></span>
+            <span class="case-label">Read-only</span><span class="case-toggle" aria-hidden="true"></span>
+          </summary>
+          <div class="case-content">
+            <div><h3>What the agent answers</h3><p>“Which deliveries are late?” and “Why is this order still open?” Use approved read functions and the requester’s permissions. Return links to source records and the time the data was retrieved.</p></div>
+            <div><h3>What stays with Operations</h3><p>Users decide what to act on. Start with a fixed set of questions and refuse answers when records are unavailable, stale or outside the requester’s scope.</p></div>
+            <div><h3>What I’d measure</h3><p>Compare answers with an approved test set, check that each cited record supports the answer, and test access boundaries across companies and roles.</p></div>
+            <div class="case-links"><a href="https://www.odoo.com/documentation/19.0/developer/reference/external_api.html#access-rights">Odoo API access rights</a></div>
+          </div>
+        </details>
+
+        <details class="proposal-case" name="use-case">
+          <summary>
+            <span class="case-code" aria-hidden="true">CRM</span>
+            <span class="case-title"><strong>Zoho CRM to Odoo handoff</strong><small>Sales operations · Quotation drafting</small></span>
+            <span class="case-label">Integration</span><span class="case-toggle" aria-hidden="true"></span>
+          </summary>
+          <div class="case-content">
+            <div><h3>What the agent prepares</h3><p>On a qualifying Zoho deal-stage change, fetch the deal and suggest mappings for free-text notes or product descriptions. Use deterministic rules for IDs, currency and governed fields.</p></div>
+            <div><h3>What stays with Sales</h3><p>Queue unresolved customer or SKU mappings for sales operations. Store the Zoho deal ID with the draft quotation, use a stable key to deduplicate retries, and have Sales approve pricing and confirmation.</p></div>
+            <div><h3>What I’d measure</h3><p>Track time from deal change to draft, mapping exception rate, and duplicate drafts under retries. Reconcile source deals against draft references to catch missed events.</p></div>
+            <div class="case-links"><a href="demo.html?project=sync">Try the CRM handoff demo</a><a href="https://www.zoho.com/crm/developer/docs/api/v8/notifications/overview.html">Zoho CRM Notifications API</a></div>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="proposal-controls" id="agent-controls" aria-labelledby="control-title">
+      <div class="shell proposal-controls-inner">
+        <div class="proposal-section-intro">
+          <p class="proposal-kicker">AGENT CONTROLS</p>
+          <h2 id="control-title">Which tasks can an agent take over?</h2>
+          <p>Begin with data entry, evidence gathering, and routing. As the agent takes over those steps, staff can spend more time resolving exceptions and checking quality. Expand to approved drafts after a process owner signs off.</p>
+        </div>
+        <dl class="proposal-authority">
+          <div><dt>Agent prepares</dt><dd>Extract and summarize, apply approved checks, suggest actions and queue exceptions. Create allow-listed drafts once the pilot passes its review.</dd></div>
+          <div><dt>Teams approve</dt><dd>Keep vendor changes, bill posting, payments, purchase commitments, and customer-facing confirmations with the teams responsible for them.</dd></div>
+          <div><dt>Operations can recover</dt><dd>Log source IDs, rule and model versions, actions and reviewer decisions. Keep invoice contents out of general logs. Pause the worker or revoke its credentials, then reconcile pending actions and cancel drafts in Odoo.</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="proposal-section shell" id="roadmap" aria-labelledby="roadmap-title">
+      <div class="proposal-section-intro">
+        <p class="proposal-kicker">90-DAY PLAN</p>
+        <h2 id="roadmap-title">From sandbox to a supervised pilot</h2>
+        <p>Use one company, one accounting team, and one document source. Set acceptance thresholds with Finance after measuring the existing workflow.</p>
+      </div>
+      <ol class="proposal-roadmap">
+        <li><span>Days 01–15</span><h3>Establish the baseline</h3><p>Map the current approval flow and permissions. Confirm Odoo version, hosting, installed modules and API access. Collect a masked set of routine and exception bills.</p><p class="phase-gate"><strong>Advance when</strong> Finance approves the sample, baseline, and exception list.</p></li>
+        <li><span>Days 16–45</span><h3>Run in shadow mode</h3><p>Replay clean bills, duplicate submissions, partial receipts and different tax treatments in a sandbox. Compare agent recommendations with finance reviews. Test permission boundaries and recovery.</p><p class="phase-gate"><strong>Advance when</strong> review quality meets agreed thresholds and the access tests pass.</p></li>
+        <li><span>Days 46–90</span><h3>Allow supervised drafts</h3><p>Enable draft creation behind an operator switch for one narrow queue. Review outcomes weekly, track corrections and exceptions, and rehearse a pause and reconciliation.</p><p class="phase-gate"><strong>Expand when</strong> results hold through the pilot and owners sign off on the next queue.</p></li>
+      </ol>
+      <p class="proposal-implementation">Confirm the integration path during discovery. Odoo 19’s JSON-2 API applies Odoo access controls and is available on Custom plans. If the client’s deployment supports an integration, use a dedicated identity with only the permissions it needs. <a href="https://www.odoo.com/documentation/19.0/developer/reference/external_api.html">Odoo’s external API documentation</a></p>
+    </section>
+
+    <section class="proposal-closing">
+      <div class="shell proposal-closing-inner">
+        <div><p class="proposal-kicker">PILOT DISCUSSION</p><h2>Which queue should we start with?</h2></div>
+        <a class="proposal-button proposal-button-solid" href="index.html#contact">Get in touch</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="proposal-footer">
+    <div class="shell proposal-footer-inner"><span>Ali Sherif · AI Engineer</span><a href="index.html#projects">Back to portfolio</a></div>
+  </footer>
+</body>
+</html>
